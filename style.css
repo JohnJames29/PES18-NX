@@ -57,6 +57,10 @@ button:disabled, .busy .pick span { background: #a9b5c4; color: #44526a; cursor:
 #mod-list small { display: block; color: #43546d; }
 #mod-list button { padding: .3rem .75rem; font-size: .95rem; }
 progress { width: 100%; height: 12px; margin-top: 1rem; accent-color: #0089a8; }
+/* While it can't be counted (downloading, finishing): a stripe runs along the bar. */
+progress:indeterminate { appearance: none; border: 0; border-radius: 6px; background: #c3cfdf linear-gradient(90deg, transparent, #0089a8 30% 70%, transparent) no-repeat -70% 0 / 40% 100%; animation: run 1.4s linear infinite; }
+progress:indeterminate::-webkit-progress-bar { background: none; }
+@keyframes run { to { background-position: 170% 0; } }
 code { overflow-wrap: anywhere; }
 footer { color: #b9c8dc; font-size: .88rem; }
 a { color: var(--cyan); }

@@ -86,12 +86,17 @@ async function build(taken, write) {
   const total = [...parts, ...extra].reduce((n, e) => n + e.size, 0) + release.files.reduce((n, e) => n + e.size, 0);
   let done = 0, shown = 0;
   $('progress').hidden = false;
-  $('progress').value = 0;
+  $('progress').removeAttribute('value');  // no value: the bar moves by itself
   say($('status'), 'Downloading PES18-NX…');
   const own = await fetchRelease(release, './bundle/');
   const result = await write([...own, ...parts, ...extra], (bytes, path) => {
     done += bytes;
     $('progress').value = done / total;
+    // The last bytes are handed over, but the browser still writes, checks and renames the file: minutes for a ZIP of the whole game.
+    if (done >= total) {
+      $('progress').removeAttribute('value');
+      return say($('status'), 'Finishing. Please keep this page open: this can take several minutes. It says “Done” when it is ready.');
+    }
     if (performance.now() - shown < 200) return;
     shown = performance.now();
     say($('status'), `${fmtSize(done)} of ${fmtSize(total)}: ${path.split('/').pop()}`);
