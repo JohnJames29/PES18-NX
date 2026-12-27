@@ -1,0 +1,18 @@
+{
+ "pyodide/numpy-2.0.2-cp312-cp312-pyodide_2024_0_wasm32.whl": "ebb61241d962b98b21597d7ce43b67668a6d5bab3acec4fbe958657320d7cd08",
+ "pyodide/pyodide-lock.json": "9c45b916001a750f4102fc287494f3eab215909c7535c626a20db80fd6333e2c",
+ "pyodide/pyodide.asm.js": "77e2295abc41cae47f2fe25a67bc455ec0b402fa45aebfe84c54398e17bd673d",
+ "pyodide/pyodide.asm.wasm": "a50dd1843f805a0b7c45b61037ee0d7b26dfe85efe0e18ef95a34ad24e401f5f",
+ "pyodide/pyodide.mjs": "4ad8c1c4f762379074cd85b04ff843cc77068bec930b013c05ce9b3b1e5bdd24",
+ "pyodide/python_stdlib.zip": "16611534726e5d8ac2bd8f926410b2dcb8d6f49aa24913463533b457a2115c16",
+ "wasm/dxc.mjs": "a17a369117b74415432be6a9b7b9e50e82e3a2cabecfc32ee08be7ed598a05d4",
+ "wasm/dxc.wasm": "84d2cf7365fdeae6801e592f3abe4b2cff1351d8cc423a61493d06cf61d104b9",
+ "wasm/lzx.mjs": "f4ae2039ad24db1c57772f1a66702bb805d4abd86e2778c68cb97b678e6d50dc",
+ "wasm/lzx.wasm": "f6942bd474e6b292b4642e3ed5f73a5a9078310c5b32ede901951c3083957a74",
+ "wasm/renut_hlsl.mjs": "1fe18fa598f27cebfd121eae2aa0548b1c68ce12846d464895e10c62cc75bbfe",
+ "wasm/renut_hlsl.wasm": "82cf51e5e292cfe68f47d7dddc59998ad14f6f1ef6ee1be9823b085d10b928ee",
+ "wasm/spirv_cross.mjs": "b9a4d219c48398dd6dd48066ed06656e61311a7dd727a12894a17d65c3865805",
+ "wasm/spirv_cross.wasm": "477ac547cb724d0e7d940e5b15d351771da4164e04627ffbab605a41377251ee",
+ "wasm/zstd.mjs": "4be3073804dd9788049214875b9157b4b384ea7c28f73c6805587de582929518",
+ "wasm/zstd.wasm": "aea02babb7a85bf44e5acca4f6c4d77ddec0f00af834b77aa6234f88ab641fad"
+}

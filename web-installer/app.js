@@ -2,17 +2,19 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import { indexDisc } from './disc.js';
 import { checkGame, fetchRelease, fmtSize, indexFolder, installedMods, modConflicts, modEntries, portFolder, readMod, writeFolder, writeZip } from './core.js';
+import { discGame, installedGame, installedShaders, makeShaders } from './shaders.js';
 
 const $ = id => document.getElementById(id);
 const say = (el, text, kind = '') => { el.textContent = text; el.className = 'note ' + kind; };
 const updating = () => document.querySelector('input[name=mode]:checked').value === 'update';
-let game, release, disc = null, mods = [], busy = false;
+let game, release, records, disc = null, mods = [], busy = false;
 
 function refresh() {
-  $('game-card').hidden = updating();
-  const ready = release && !busy && (updating() || disc);
-  $('to-sd').disabled = !ready || !window.showDirectoryPicker;
-  $('to-zip').disabled = !ready || !window.showSaveFilePicker;
+  $('game-new').hidden = updating();
+  $('game-update').hidden = !updating();
+  const ready = release && !busy;
+  $('to-sd').disabled = !ready || !(updating() || disc) || !window.showDirectoryPicker;
+  $('to-zip').disabled = !ready || !disc || !window.showSaveFilePicker;
   $('form').classList.toggle('busy', busy);
   for (const input of document.querySelectorAll('#form input')) input.disabled = busy;
   $('mod-list').replaceChildren(...mods.map((mod, i) => {
@@ -80,16 +82,22 @@ $('mods').addEventListener('change', e => {
 
 for (const radio of document.querySelectorAll('input[name=mode]')) radio.addEventListener('change', () => { say($('status'), ''); refresh(); });
 
-async function build(taken, write) {
+// source: the game files deko3d_glsl.bin is made from, or null when the card has a good one.
+async function build(taken, source, write) {
   const parts = [...(updating() ? [] : disc)];
   const extra = modEntries(mods, taken);
-  const total = [...parts, ...extra].reduce((n, e) => n + e.size, 0) + release.files.reduce((n, e) => n + e.size, 0);
   let done = 0, shown = 0;
   $('progress').hidden = false;
   $('progress').removeAttribute('value');  // no value: the bar moves by itself
   say($('status'), 'Downloading PES18-NX…');
   const own = await fetchRelease(release, './bundle/');
-  const result = await write([...own, ...parts, ...extra], (bytes, path) => {
+  if (source) own.push(await makeShaders(source, records, (made, all) => {
+    if (!all) return say($('status'), 'Downloading the shader tools (about 35 MB)…');
+    $('progress').value = made / all;
+    say($('status'), `Preparing the game’s graphics from your game: ${made} of ${all}. This takes a few minutes. Please keep this page open.`);
+  }));
+  const entries = [...own, ...parts, ...extra], total = entries.reduce((n, e) => n + e.size, 0);
+  const result = await write(entries, (bytes, path) => {
     done += bytes;
     $('progress').value = done / total;
     // The last bytes are handed over, but the browser still writes, checks and renames the file: minutes for a ZIP of the whole game.
@@ -108,20 +116,22 @@ async function build(taken, write) {
 $('to-zip').addEventListener('click', () => working($('status'), async () => {
   const name = `PES18-NX-${release.version}${updating() ? '-update' : ''}.zip`;
   const handle = await showSaveFilePicker({ suggestedName: name, types: [{ description: 'ZIP file', accept: { 'application/zip': ['.zip'] } }] });
-  const size = await build([], async (entries, progress) => writeZip(await handle.createWritable(), entries, progress));
+  const size = await build([], discGame(disc), async (entries, progress) => writeZip(await handle.createWritable(), entries, progress));
   say($('status'), `Done (${fmtSize(size)}). Extract the ZIP to the top folder of your SD card and replace files when asked.${updating() ? ' Do not delete the old folder: your game and saves are in it.' : ''}`, 'good');
 }));
 
 $('to-sd').addEventListener('click', () => working($('status'), async () => {
   const picked = await showDirectoryPicker({ id: 'pes18-nx-sd', mode: 'readwrite' });
   const port = await portFolder(picked, !updating());
-  const kept = await build(await installedMods(port), (entries, progress) => writeFolder(port, entries, progress));
+  say($('status'), 'Checking the card…');
+  const source = await installedShaders(port, records) ? null : disc ? discGame(disc) : await installedGame(port, game);
+  const kept = await build(await installedMods(port), source, (entries, progress) => writeFolder(port, entries, progress));
   say($('status'), `Done. PES18-NX ${release.version} is on the card${kept ? `; ${kept} game files were already there` : ''}. Eject the card before you take it out.`, 'good');
 }));
 
 try {
   const load = async name => { const r = await fetch(name, { cache: 'no-cache' }); if (!r.ok) throw new Error(`${name} did not load. Reload the page.`); return r.json(); };
-  [game, release] = await Promise.all([load('game.json'), load('bundle.json')]);
+  [game, release, records] = await Promise.all([load('game.json'), load('bundle.json'), load('shader-records.json')]);
   $('version').textContent = release.version;
   if (!window.showSaveFilePicker) say($('status'), 'Use Chrome or Edge on a computer: this browser can’t write the files.', 'bad');
 } catch (error) { say($('status'), error.message, 'bad'); }

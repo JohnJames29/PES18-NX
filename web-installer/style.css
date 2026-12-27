@@ -62,5 +62,6 @@ progress:indeterminate { appearance: none; border: 0; border-radius: 6px; backgr
 progress:indeterminate::-webkit-progress-bar { background: none; }
 @keyframes run { to { background-position: 170% 0; } }
 code { overflow-wrap: anywhere; }
+pre { margin: .5rem 0; overflow-x: auto; font: .82rem/1.45 Consolas, "Cascadia Mono", monospace; }
 footer { color: #b9c8dc; font-size: .88rem; }
 a { color: var(--cyan); }
