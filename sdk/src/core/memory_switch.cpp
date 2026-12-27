@@ -46,6 +46,8 @@
 
 #include <rex/cvar.h>
 #include <rex/logging.h>
+#include <rex/system.h>
+#line 49  // pgo_keep_lines
 
 // kameo-nx (2026-11-05): defined at the end of this file.
 bool RexWindowBlocksOn();
@@ -394,6 +396,8 @@ FileMappingHandle CreateFileMappingHandle(const std::filesystem::path& path, siz
     REXLOG_ERROR("Could not reserve the guest window of 0x{:X} bytes. "
                  "Title takeover is required: in applet mode there is no room.",
                  length);
+    ShowSimpleMessageBox(SimpleMessageBoxType::Error, "There is not enough memory. Make its forwarder again with 4 CPU cores and a 39-bit address space.");
+#line 397  // pgo_keep_lines
     return kFileMappingHandleInvalid;
   }
   REXLOG_INFO("[window blocks] guest window at 0x{:X}, {} a 2 MB boundary (banjo_window_blocks)",

@@ -553,6 +553,7 @@ set(RENUT_SOURCES
     src/renut_branch_thunks.cpp  # port 688: the `b target` thunks tools/branch_thunks.py lists (nothing without its .inc)
     src/pes18_keys.cpp  # PES18-NX: katamari-nx's katamari_keys.cpp renamed (generic keys of files not built)
     src/pes18_boot_splash.cpp  # PES18-NX (2026-12-22): the boot splash with the legal notice (app/bootsplash)
+    src/pes18_start_check.cpp  # PES18-NX (2026-12-27): wrong launches and unfinished copies, said on the screen (Switch)
     src/game_menu.cpp  # blur-nx (2026-11-18): the game menu (A+B+X+Y+L+R on the Switch, F8 on the PC)
     src/gamer_picture.cpp  # pokersmash-nx (2026-11-25): the gamer picture from a Switch user's icon (keys off here)
     src/shader_prep_screen.cpp  # S4ep2-XBLA-nx: the "Preparing shaders" screen (s4ep2_prepare_shaders_list)
@@ -1789,7 +1790,7 @@ if(REXGLUE_PLATFORM_SWITCH)
     rexglue_switch_add_nro(renut
         NAME "${RENUT_GAME_NAME}"  # port 193: set once, above
         AUTHOR "JohnJames"  # the user (2026-12-21): creator JohnJames, version v0.90.0, their icon
-        VERSION "0.98.0"
+        VERSION "0.98.1"
         ${RENUT_ICON_ARG})
 endif()
 

@@ -68,7 +68,7 @@
       <ol>
         <li><b>SD card:</b> choose its top folder. <b>ZIP:</b> extract it there and replace files when asked.</li>
         <li>Make a forwarder for <code>switch/pes18-nx/pes18.nro</code> with <b>4 CPU cores</b> and a <b>39-bit address space</b>. In Sphaira, both are options under Install Forwarder.</li>
-        <li>Start the game from the forwarder. The first matches can stutter while it prepares its graphics.</li>
+        <li>Start the game from the forwarder on the HOME menu, <b>not from the Album</b>: there is too little memory there. The first matches can stutter while it prepares its graphics.</li>
       </ol>
       <h3>What the SD card should look like</h3>
       <pre>SD card
@@ -85,9 +85,10 @@
                 └── dt10_x36.cpk</pre>
       <p><code>default.xex</code> has to be directly in <code>game_root</code>. The game adds its own files (saves, settings, shader cache) when it runs.</p>
       <h3>About v0.98.1</h3>
-      <p>This hotfix has <b>not been tested on a real Switch yet</b>. It was tested on a PC and in the Ryujinx emulator.</p>
+      <p>Fixes the black screen of v0.98.0 and says on screen when something is wrong with the installation. A new installation and an updated one were <b>tested on a real Switch</b>. If you installed v0.98.1 on or before 27 December, updating again adds the messages.</p>
       <h3>Black screen or endless loading?</h3>
       <p>v0.98.0 was missing <code>deko3d_glsl.bin</code>. Choose <b>Update or add mods</b> above, then <b>Write to SD card</b>: this page makes the file from the game on your card, in a few minutes, and keeps your game files, saves, settings and mods.</p>
+      <p>Still not loading? The game now says on screen what is wrong with the installation. A missing or unfinished game file also gives a black screen or endless loading: choose <b>New installation</b> again, your saves stay. When you report a problem, send <code>switch/pes18-nx/pes18_start.txt</code> from the card.</p>
       <p><code>deko3d_glsl.bin</code> is the game's graphics translated for the Switch. It is made on your computer from your own copy, so don't download it from anywhere.</p>
       <h3>Removing a mod</h3>
       <p>Delete its folder in <code>switch/pes18-nx/mods</code>. If two mods change the same file, the last folder by name counts.</p>
