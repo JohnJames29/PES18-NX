@@ -118,11 +118,15 @@ No mod is included here.
 
 ## 🔧 Troubleshooting
 
-**Black screen or endless loading?** Check these in order:
+**Black screen or endless loading?** First run **Update** in the [installer](https://johnjames29.github.io/PES18-NX/), to get the latest v0.98.1. It tells you on screen when something is wrong with the installation. Then check these in order:
 
-1. `deko3d_glsl.bin` is beside `pes18.nro`. If not, run **Update** in the [installer](https://johnjames29.github.io/PES18-NX/): it makes the file from your game and keeps your saves, settings and mods.
+1. `deko3d_glsl.bin` is beside `pes18.nro`. If not, run **Update** in the installer: it makes the file from your game and keeps your saves, settings and mods.
 2. The folders match the [SD card folder structure](#sd-card-folder-structure).
-3. The forwarder has 4 CPU cores and a 39-bit address space.
+3. You start the game from its forwarder on the HOME menu. **It cannot run from the Album's homebrew menu**, which has too little memory.
+4. The forwarder has 4 CPU cores and a 39-bit address space.
+5. All 40 game files are complete. A missing or unfinished file gives a black screen or endless loading. Run **New installation** in the installer again: it keeps your saves.
+
+Every start writes `/switch/pes18-nx/pes18_start.txt`, a short text about the installation. Attach it when you report a problem.
 
 To get a log, set `log_file_writer = true` in `/switch/pes18-nx/pes18.toml`. It is written to `/switch/pes18-nx/logs/`. Attach that folder when you report a problem, and say what was on screen.
 
@@ -156,7 +160,7 @@ The project is built on the reNut Ultimate Base, whose original README is in [RE
 
 **Current Version: v0.98.1**
 
-> **⚠️ Hardware validation pending:** this hotfix has not been tested on a real Switch yet. v0.98.1 was tested on a PC and in the Ryujinx emulator: a new installation, an update from v0.98.0, and a match. The test on real hardware is still to come.
+> **Tested on a real Switch:** a new installation, played into a match, and a black-screen v0.98.0 installation after the update, up to the language menu. The build with the on-screen messages was started up to its first question. Not tested yet: the installer writing to a real SD card.
 
 Not confirmed yet: eight real controllers with this version, and the installer writing straight to a real SD card.
 
