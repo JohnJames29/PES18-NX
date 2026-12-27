@@ -1,10 +1,10 @@
 {
- "version": "v0.98.0",
+ "version": "v0.98.1",
  "files": [
   {
    "path": "pes18.nro",
    "size": 142713769,
-   "sha256": "e4a78a76962373e5a76731fc0efcf98160d7dc033653cdbfac28ca7e712ec1a3",
+   "sha256": "228a494ae09578142b6cfacd8fa2ba0f8679c1afe20ba0a1130b7b60b8d3a1f0",
    "gzip": true,
    "parts": [
     "pes18.nro.gz"
@@ -12,8 +12,8 @@
   },
   {
    "path": "README.txt",
-   "size": 4860,
-   "sha256": "4bb5a71f532661d205f1d0cda087b8f026014acb066794420c39c634475d4320"
+   "size": 5195,
+   "sha256": "5e19dcd7d74e9f4dbae6d7e0cd5f2f7d77b28da7622da3160ed8ad8da633d4b2"
   },
   {
    "path": "LICENSE.txt",

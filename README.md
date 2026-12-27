@@ -57,6 +57,32 @@ The installer checks your game files and accepts only this version. To check you
 
 Everything happens in your browser. Your game files are not uploaded.
 
+The installer also translates the game's shaders for the Switch, from your own copy, into `deko3d_glsl.bin`. This takes a few minutes, longer on a slow computer.
+
+### SD Card Folder Structure
+
+The installer makes this for you. If you copy files by hand, it has to look like this:
+
+```text
+SD card
+└── switch
+    └── pes18-nx
+        ├── pes18.nro              the port
+        ├── deko3d_glsl.bin        needed: without it, a black screen
+        ├── game_root              your game, 40 files
+        │   ├── default.xex
+        │   ├── dt10_x36.cpk
+        │   └── …
+        └── mods                   optional
+            └── my mod
+                └── dt10_x36.cpk
+```
+
+- `default.xex` must be directly in `game_root`, not in another folder inside it. An ISO file on the card is not read.
+- `deko3d_glsl.bin` must be beside `pes18.nro`. The installer makes it from your own game; it is not a download. **v0.98.0's installer did not make it.** If your screen stays black, use **Update** in the installer.
+- The game makes the rest itself: `renut` (saves), `pes18.toml` (settings), `deko3d_shaders.bin`, `deko3d_shaders.bin.idx`, `pipeline_list.bin` and `cache`. Keep them when you update.
+- `README.txt`, the license files and `configs` are not needed to play.
+
 ### Forwarder: 4 Cores and 39-bit
 
 The game needs a forwarder with **4 CPU cores** and a **39-bit address space**. In [Sphaira](https://github.com/ITotalJustice/sphaira), select PES18-NX, choose **Install Forwarder**, and change these two options before installing:
@@ -74,7 +100,9 @@ The game asks which button pictures you want. No shader cache is included, so th
 
 ## 🔄 Updating
 
-Choose **Update** in the installer and select your SD card. It replaces the program only: your game files, saves, settings, mods and shader cache stay.
+Choose **Update** in the installer, then **Write to SD card**, and select your SD card. It replaces the port's own files, and makes `deko3d_glsl.bin` from the game on the card if it is missing. No reinstallation is needed: your game files, saves, settings, mods and shader cache stay.
+
+For **Save as ZIP**, the installer asks for your game too, because it can't see the card. You can choose the folder `switch/pes18-nx/game_root` on the card.
 
 ## 🧩 Mods
 
@@ -90,6 +118,12 @@ No mod is included here.
 
 ## 🔧 Troubleshooting
 
+**Black screen or endless loading?** Check these in order:
+
+1. `deko3d_glsl.bin` is beside `pes18.nro`. If not, run **Update** in the [installer](https://johnjames29.github.io/PES18-NX/): it makes the file from your game and keeps your saves, settings and mods.
+2. The folders match the [SD card folder structure](#sd-card-folder-structure).
+3. The forwarder has 4 CPU cores and a 39-bit address space.
+
 To get a log, set `log_file_writer = true` in `/switch/pes18-nx/pes18.toml`. It is written to `/switch/pes18-nx/logs/`. Attach that folder when you report a problem, and say what was on screen.
 
 Known problem: the PC build froze once while the Master League intro video was being skipped. If that happens to you, let the video play.
@@ -104,7 +138,7 @@ python serve.py .
 
 ## 💻 Source Code
 
-This branch holds the source code of PES18-NX v0.98.0. No original game files, and no code generated from them, are included, so building it needs your own copy of the game.
+This branch holds the source code of PES18-NX v0.98.1. No original game files, and no code generated from them, are included, so building it needs your own copy of the game.
 
 | Folder | Contents |
 |---|---|
@@ -114,13 +148,15 @@ This branch holds the source code of PES18-NX v0.98.0. No original game files, a
 | [`tools/`](tools) | Code generation, build, shader, and test tools |
 | [`web-installer/`](web-installer) | The web installer's source |
 | [`dist/`](dist) | The package's README and settings |
-| [`docs/`](docs) | Documentation, including the [v0.98.0 notes](docs/release-v0.98.0.md) and the [controller report](docs/controller-integration-report.md) |
+| [`docs/`](docs) | Documentation, including the [v0.98.1](docs/release-v0.98.1.md) and [v0.98.0 notes](docs/release-v0.98.0.md) and the [controller report](docs/controller-integration-report.md) |
 
 The project is built on the reNut Ultimate Base, whose original README is in [README-BASE.md](README-BASE.md). The ready-to-run installer is in the [`gh-pages`](https://github.com/JohnJames29/PES18-NX/tree/gh-pages) branch.
 
 ## 🛠️ Development Status
 
-**Current Version: v0.98.0 (beta)**
+**Current Version: v0.98.1**
+
+> **⚠️ Hardware validation pending:** this hotfix has not been tested on a real Switch yet. v0.98.1 was tested on a PC and in the Ryujinx emulator: a new installation, an update from v0.98.0, and a match. The test on real hardware is still to come.
 
 Not confirmed yet: eight real controllers with this version, and the installer writing straight to a real SD card.
 

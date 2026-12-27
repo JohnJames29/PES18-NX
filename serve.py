@@ -91,4 +91,5 @@ class Handler(SimpleHTTPRequestHandler):
 
 
 print(f'http://127.0.0.1:{port}/', flush=True)
+ThreadingHTTPServer.request_queue_size = 64
 ThreadingHTTPServer(('127.0.0.1', port), Handler).serve_forever()

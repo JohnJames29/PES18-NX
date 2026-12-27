@@ -32,7 +32,8 @@
 
       <section class="card" id="game-card" aria-labelledby="game-title">
         <h2 id="game-title">Your game</h2>
-        <p>European Xbox 360 disc, extracted folder or ISO. Your files stay on this computer.</p>
+        <p id="game-new">European Xbox 360 disc, extracted folder or ISO. Your files stay on this computer.</p>
+        <p id="game-update" hidden>Only needed for <b>Save as ZIP</b>: choose your extracted game or ISO, or the folder <code>switch/pes18-nx/game_root</code> on your SD card. <b>Write to SD card</b> uses the game that is already on the card.</p>
         <div class="row">
           <label class="pick"><input type="file" id="folder" webkitdirectory multiple><span>Choose folder</span></label>
           <label class="pick"><input type="file" id="iso" accept=".iso,.xiso"><span>Choose ISO</span></label>
@@ -69,6 +70,25 @@
         <li>Make a forwarder for <code>switch/pes18-nx/pes18.nro</code> with <b>4 CPU cores</b> and a <b>39-bit address space</b>. In Sphaira, both are options under Install Forwarder.</li>
         <li>Start the game from the forwarder. The first matches can stutter while it prepares its graphics.</li>
       </ol>
+      <h3>What the SD card should look like</h3>
+      <pre>SD card
+└── switch
+    └── pes18-nx
+        ├── pes18.nro              the port
+        ├── deko3d_glsl.bin        needed: without it, a black screen
+        ├── game_root              your game, 40 files
+        │   ├── default.xex
+        │   ├── dt10_x36.cpk
+        │   └── …
+        └── mods                   optional
+            └── my mod
+                └── dt10_x36.cpk</pre>
+      <p><code>default.xex</code> has to be directly in <code>game_root</code>. The game adds its own files (saves, settings, shader cache) when it runs.</p>
+      <h3>About v0.98.1</h3>
+      <p>This hotfix has <b>not been tested on a real Switch yet</b>. It was tested on a PC and in the Ryujinx emulator.</p>
+      <h3>Black screen or endless loading?</h3>
+      <p>v0.98.0 was missing <code>deko3d_glsl.bin</code>. Choose <b>Update or add mods</b> above, then <b>Write to SD card</b>: this page makes the file from the game on your card, in a few minutes, and keeps your game files, saves, settings and mods.</p>
+      <p><code>deko3d_glsl.bin</code> is the game's graphics translated for the Switch. It is made on your computer from your own copy, so don't download it from anywhere.</p>
       <h3>Removing a mod</h3>
       <p>Delete its folder in <code>switch/pes18-nx/mods</code>. If two mods change the same file, the last folder by name counts.</p>
     </section>

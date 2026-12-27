@@ -12,9 +12,12 @@ GPL-3.0). GPL-3.0 where the sources are.
 SD card layout
 --------------
 sdmc:/switch/pes18-nx/pes18.nro               the program
+sdmc:/switch/pes18-nx/deko3d_glsl.bin         the game's graphics programs, translated for the Switch. Needed: the screen stays black
+                                              without it. The web installer makes it from your own game, for a new installation
+                                              or an update (v0.98.0's did not)
 sdmc:/switch/pes18-nx/deko3d_shaders.bin      the shader cache and its .idx: the program makes and fills them itself. Updating?
                                               Keep yours. Without one the first matches stutter while it fills
-sdmc:/switch/pes18-nx/game_root/              your extracted disc: default.xex and the rest (extract the ISO; the ISO
+sdmc:/switch/pes18-nx/game_root/              your extracted disc, 40 files: default.xex directly in here (extract the ISO; the ISO
                                               itself is not read)
 sdmc:/switch/pes18-nx/mods/NAME/              optional: Xbox 360 mods, a folder for each with its .cpk files (dt10_x36.cpk, ...). They
                                               are read in place of the game's; delete the folder to remove the mod. If two mods
@@ -34,8 +37,8 @@ Logs
 With log_file_writer = true in pes18.toml, sdmc:/switch/pes18-nx/logs/ holds the run's log. Please keep the whole pes18-nx folder's logs (and any *.log the
 run leaves in sdmc:/switch/) with a description of what was on screen.
 
-Controllers (v0.98.0)
----------------------
+Controllers
+-----------
 The first start asks which button pictures to show: the Switch's own look, or the game's look with the Switch's names. It can be
 changed later under "Button prompts" in the settings menu (from the next start).
 
